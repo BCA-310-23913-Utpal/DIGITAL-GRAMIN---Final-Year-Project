@@ -1,0 +1,30 @@
+================================================================================
+                    SLIDE BULLETS: SOFTWARE REQUIREMENTS (SRS)
+================================================================================
+
+1. SCOPE & OBJECTIVE
+--------------------------------------------------------------------------------
+* Scope: Decentralized GovTech portal for localized rural administration in Bihar.
+* Target: Citizen grievance filing, multi-tier officer workflows, and live command centers.
+
+2. CORE FUNCTIONALITIES
+--------------------------------------------------------------------------------
+* Localized Grievance Desk: Location-specific complaint logging (District -> Block -> Village).
+* Multi-Tier Officer Portal: Role-specific action boards for admins & field workers.
+* Interactive Command Center (War Room): Dynamic mapping, audio alerts, live feed logs.
+* Transparent Progress Timelines: Read-only activity audits showing exact status steps.
+
+3. HARDWARE & SOFTWARE SPECIFICATION
+--------------------------------------------------------------------------------
+* Front-End Client: React.js SPA, Zustand State, CSS/Tailwind, Responsive Design.
+* Back-End Server: Python FastAPI gateway, ASGI-compliant Socket.io engine.
+* Databases: Relational SQLite (gramvikas.db) & Motor MongoDB for historic logs.
+* Minimum Host Specs: Dual Core CPU, 4GB RAM. Secure HTTPS/WSS protocols.
+
+4. KEY NON-FUNCTIONAL REQUIREMENTS
+--------------------------------------------------------------------------------
+* Performance: API endpoint response times < 200ms under standard loads.
+* Security: Enforced Bcrypt password hashing and stateless JWT user authorization.
+* Availability: 99.9% target service uptime; mobile-first layout optimizations.
+* Integrity: Immutable timelines ensuring database transparency and no manual edits.
+================================================================================

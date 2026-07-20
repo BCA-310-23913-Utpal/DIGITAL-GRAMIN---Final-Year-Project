@@ -1,0 +1,40 @@
+================================================================================
+               SLIDE BULLETS: PROJECT LOGICS (GRAM VIKAS AI)
+================================================================================
+
+1. GRIEVANCE STATE WORKFLOW
+--------------------------------------------------------------------------------
+* PENDING: Citizen submits complaint. Aadhaar/contact verification triggers.
+* APPROVED: Local Village Officer reviews and routes grievance.
+* WORK ORDER CREATED: Job assignment dispatched; local budget allocated.
+* IN PROGRESS: On-site technician (Field Worker) executes resolution.
+* RESOLVED: Technician uploads photo proof of resolution.
+* VERIFIED: Citizen or Village Officer checks and closes the ticket.
+* REJECTED: Flagged as spam/duplicate/outside boundary.
+
+2. ROLE-BASED ACCESS CONTROL (RBAC)
+--------------------------------------------------------------------------------
+* CITIZEN: Guest access. Can submit complaints & track status using Ticket ID.
+* FIELD WORKER: Accesses assigned tickets. Updates progress, uploads resolution photo.
+* VILLAGE OFFICER: local admin. Approves grievances, routes to Field Workers.
+* DISTRICT ADMIN: Oversees macro analytics, audits workflows, tracks rankings.
+* SUPER ADMIN: Complete system CRUD, database provisioning, system configurations.
+
+3. TICKET ID GENERATION FORMULA
+--------------------------------------------------------------------------------
+* Unique, non-sequential hash to ensure high-security ticket tracking.
+* Format: GV-[DISTRICT_CODE]-[YYYYMM]-[4-DIGIT-RANDOM-HEX]
+* Example: GV-PAT-202605-A3E9 (GV = Gram Vikas, PAT = Patna, Year/Month, Random Hex).
+
+4. DYNAMIC PERFORMANCE RANKING (WAR ROOM)
+--------------------------------------------------------------------------------
+* Metric: District Efficiency Score (DES)
+* Formula: DES = ((Verified_Closed * 1.0) + (Active * 0.4) - (Overdue * 0.8)) / Total
+* Tracks block accountability in real-time, displaying competitive leaderboards.
+
+5. REAL-TIME SOCKET LOGIC
+--------------------------------------------------------------------------------
+* Public submit (POST /api/complaints) -> DB persistence -> Instant socket emit.
+* War Room Admin UI catches 'new_ticket' event under 500ms.
+* Triggers real-time map refresh, auditory alerts, and live feed updates.
+================================================================================

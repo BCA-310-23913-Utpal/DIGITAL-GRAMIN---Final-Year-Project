@@ -1,0 +1,66 @@
+%% Mermaid ER diagram for Digital Gramin
+erDiagram
+    USERS {
+        UUID id PK
+        VARCHAR phone
+        VARCHAR full_name
+        TEXT role
+    }
+    ROLES {
+        UUID id PK
+        TEXT name
+    }
+    VILLAGES {
+        UUID id PK
+        TEXT name
+    }
+    EMPLOYEES {
+        UUID id PK
+        UUID user_id FK
+        TEXT role_type
+    }
+    PROJECTS {
+        UUID id PK
+        TEXT name
+        UUID village_id FK
+        NUMERIC budget
+        TEXT status
+    }
+    PROJECT_IMAGES {
+        UUID id PK
+        UUID project_id FK
+    }
+    PROJECT_PROGRESS {
+        UUID id PK
+        UUID project_id FK
+    }
+    COMPLAINTS {
+        UUID id PK
+        UUID user_id FK
+        UUID village_id FK
+        TEXT status
+    }
+    COMPLAINT_IMAGES {
+        UUID id PK
+        UUID complaint_id FK
+    }
+    TIMELINE_ENTRIES {
+        UUID id PK
+        TEXT entity_type
+        UUID entity_id
+    }
+    FILES {
+        UUID id PK
+        TEXT storage_path
+    }
+
+    USERS ||--o{ EMPLOYEES : has
+    USERS ||--o{ COMPLAINTS : files
+    USERS ||--o{ TIMELINE_ENTRIES : creates
+    VILLAGES ||--o{ PROJECTS : contains
+    PROJECTS ||--o{ PROJECT_IMAGES : has
+    PROJECTS ||--o{ PROJECT_PROGRESS : reports
+    PROJECTS ||--o{ TIMELINE_ENTRIES : timeline
+    COMPLAINTS ||--o{ COMPLAINT_IMAGES : has
+    FILES ||--o{ PROJECT_IMAGES : used_by
+    FILES ||--o{ COMPLAINT_IMAGES : used_by

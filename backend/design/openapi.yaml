@@ -1,0 +1,168 @@
+openapi: 3.0.3
+info:
+  title: Digital Gramin API
+  version: 0.1.0
+  description: API spec skeleton for Digital Gramin — core endpoints (auth, projects, complaints, villages, schemes, notifications)
+servers:
+  - url: http://localhost:8000/api
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    LoginRequest:
+      type: object
+      properties:
+        phone:
+          type: string
+        otp:
+          type: string
+      required: [phone]
+    AuthResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        phone:
+          type: string
+        email:
+          type: string
+        full_name:
+          type: string
+        role:
+          type: string
+    Project:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        village_id:
+          type: string
+        description:
+          type: string
+        budget:
+          type: number
+        status:
+          type: string
+    ProjectCreate:
+      type: object
+      properties:
+        name: { type: string }
+        village_id: { type: string }
+        description: { type: string }
+        budget: { type: number }
+      required: [name, village_id]
+    ComplaintCreate:
+      type: object
+      properties:
+        title: { type: string }
+        description: { type: string }
+        type: { type: string }
+        village_id: { type: string }
+
+paths:
+  /auth/login:
+    post:
+      summary: Login with phone + OTP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+
+  /projects:
+    get:
+      summary: List projects
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Project'
+    post:
+      summary: Create project (admin)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectCreate'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+
+  /projects/{project_id}/progress:
+    patch:
+      summary: Update project progress
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: project_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                progress_percent:
+                  type: number
+                note:
+                  type: string
+      responses:
+        '200':
+          description: OK
+
+  /complaints:
+    post:
+      summary: Create complaint (with optional photo)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title: { type: string }
+                description: { type: string }
+                type: { type: string }
+                village_id: { type: string }
+                photo: { type: string, format: binary }
+      responses:
+        '201':
+          description: Created
